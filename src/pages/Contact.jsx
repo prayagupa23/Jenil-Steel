@@ -57,8 +57,22 @@
         return;
       }
 
-      const endpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT?.trim();
-      if (!endpoint) {
+      const endpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT;
+      let isValidEndpoint = false;
+      if (endpoint) {
+        try {
+          const parsedEndpoint = new URL(endpoint);
+          isValidEndpoint =
+            parsedEndpoint.origin === "https://formspree.io" &&
+            /^\/f\/[^/]+$/.test(parsedEndpoint.pathname) &&
+            !parsedEndpoint.search &&
+            !parsedEndpoint.hash;
+        } catch {
+          isValidEndpoint = false;
+        }
+      }
+
+      if (!isValidEndpoint) {
         setFeedback({
           type: "error",
           message: "The enquiry form is temporarily unavailable. Please email sales@jenilsteel.com."
