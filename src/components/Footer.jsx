@@ -50,8 +50,8 @@ function Footer() {
         <div className="footer-column">
           <h3>Contact</h3>
 
-          <p>022 8655011245</p>
-          <p>admin@jenilsteel.com</p>
+          <p>9321110511</p>
+          <p>sales@jenilsteel.com</p>
           <p>Excel Plaza, Pant Nagar, Ghatkopar East, Mumbai, Maharashtra 400075</p>
         </div>
 

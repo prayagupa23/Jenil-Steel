@@ -187,7 +187,7 @@
                     </div>
                     <div>
                       <h4>Call Us Directly</h4>
-                      <p>022 8655011245</p>
+                      <p>9321110511</p>
                     </div>
                   </div>
 
