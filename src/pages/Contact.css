@@ -373,6 +373,46 @@
   transform: translateX(6px);
 }
 
+.contact-submit-btn:disabled {
+  cursor: wait;
+}
+
+.contact-submit-btn:disabled:hover {
+  transform: none;
+  box-shadow: 0 8px 24px rgba(255, 94, 20, 0.25);
+}
+
+.contact-submit-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: contactSubmitSpin 0.7s linear infinite;
+}
+
+.contact-form-feedback {
+  margin: 0 0 18px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.contact-form-feedback.success {
+  color: #166534;
+}
+
+.contact-form-feedback.error {
+  color: #b91c1c;
+}
+
+.contact-form-feedback.loading {
+  color: #475569;
+}
+
+@keyframes contactSubmitSpin {
+  to { transform: rotate(360deg); }
+}
+
 /* =========================================
    Animations & Device Scaling Controls
    ========================================= */

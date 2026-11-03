@@ -503,96 +503,64 @@
 }
 
 /* =========================================
-   Employee Testimonials Section
+   Team Section
    ========================================= */
 
-.employee-testimonials-section {
+.team-section {
   padding: 80px 24px;
   background-color: var(--color-bg-light);
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
 }
 
-.testimonials-grid {
+.team-members-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
 }
 
-.testimonial-card {
+.team-member-card {
   background: #ffffff;
   border-radius: 12px;
   padding: 32px;
   border: 1px solid var(--color-border);
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
 }
 
-.testimonial-header {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 20px;
-}
-
-.testimonial-avatar {
-  width: 52px;
-  height: 52px;
+.team-member-initials {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 24px;
   border-radius: 50%;
-  overflow: hidden;
-  border: 2px solid var(--color-accent);
-  flex-shrink: 0;
-  transition: transform 0.25s ease;
-}
-
-.testimonial-card:hover .testimonial-avatar {
-  transform: scale(1.05);
-}
-
-.testimonial-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.testimonial-name {
+  background: var(--color-focus);
+  color: var(--color-accent);
   font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.team-member-name {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
   font-weight: 700;
   color: var(--color-primary);
 }
 
-.testimonial-role {
-  font-size: 0.85rem;
+.team-member-role {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
   color: var(--color-accent);
   font-weight: 600;
 }
 
-.testimonial-tenure {
-  font-size: 0.775rem;
+.team-member-experience {
+  margin: 0;
+  font-size: 0.825rem;
   color: var(--color-text-muted);
-}
-
-.testimonial-quote {
-  position: relative;
-}
-
-.quote-icon {
-  width: 22px;
-  height: 22px;
-  color: #cbd5e1;
-  margin-bottom: 12px;
-  transition: color 0.25s ease;
-}
-
-.testimonial-card:hover .quote-icon {
-  color: var(--color-accent);
-}
-
-.testimonial-content {
-  font-size: 0.925rem;
-  line-height: 1.6;
-  color: var(--color-text-main);
-  font-style: italic;
 }
 
 /* =========================================
@@ -657,7 +625,7 @@
    ========================================= */
 
 @media (max-width: 1024px) {
-  .testimonials-grid {
+  .team-members-grid {
     grid-template-columns: 1fr;
   }
 
@@ -699,7 +667,7 @@
   }
 
   .application-section,
-  .employee-testimonials-section,
+  .team-section,
   .why-join-us-section {
     padding: 60px 16px;
   }

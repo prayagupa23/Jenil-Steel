@@ -1,39 +1,25 @@
-import React from "react";
 import { motion } from "framer-motion";
 import Footer from "../components/Footer";
 import "./Careers.css";
 
-import jswLogo from "../assets/images/jsw-logo-jv.webp";
-import rinlLogo from "../assets/webp_images/Rashtriya_Ispat_Nigam.svg.webp";
-import tataLogo from "../assets/webp_images/tata-steel-logo.webp";
-
-const employeeTestimonials = [
+const teamMembers = [
   {
     id: 1,
-    name: "Rahul Sharma",
-    role: "Senior Sales Manager",
-    tenure: "5 years at Jenil Steel",
-    content: "Jenil Steel has provided an empowering environment for career growth. The culture balances high operational standards with incredible support across all teams.",
-    companyLogo: jswLogo,
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=120&h=120&q=80"
+    name: "Deepak Lodha",
+    role: "Operations Manager",
+    experience: "50+ Years",
   },
   {
     id: 2,
-    name: "Priya Singh",
-    role: "Quality Control Head",
-    tenure: "3 years at Jenil Steel",
-    content: "Working here has been truly rewarding. Integrity and quality aren't just buzzwords—they are embedded into our daily workflows and client commitments.",
-    companyLogo: rinlLogo,
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&h=120&q=80"
+    name: "Sanchita Parab",
+    role: "Accounts Manager",
+    experience: "10+ Years",
   },
   {
     id: 3,
-    name: "Amit Patel",
+    name: "Mahendra Patel",
     role: "Warehouse Manager",
-    tenure: "4 years at Jenil Steel",
-    content: "The level of cross-departmental collaboration is unmatched. Continuous operational improvement is deeply valued, and individual achievements never go unnoticed.",
-    companyLogo: tataLogo,
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&h=120&q=80"
+    experience: "15+ Years",
   }
 ];
 
@@ -106,59 +92,50 @@ function CareersHero() {
   );
 }
 
-function EmployeeTestimonialCard({ testimonial, index }) {
+function TeamMemberCard({ member, index }) {
   return (
     <motion.div 
-      className="testimonial-card interactive-hover"
+      className="team-member-card interactive-hover"
       initial={{ opacity: 0, y: 25 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.4, delay: index * 0.08 }}
     >
-      <div className="testimonial-header">
-        <div className="testimonial-avatar">
-          <img src={testimonial.image} alt={testimonial.name} loading="lazy" decoding="async" />
-        </div>
-        <div className="testimonial-info">
-          <h4 className="testimonial-name">{testimonial.name}</h4>
-          <p className="testimonial-role">{testimonial.role}</p>
-          <p className="testimonial-tenure">{testimonial.tenure}</p>
-        </div>
+      <div className="team-member-initials" aria-hidden="true">
+        {member.name.split(" ").map((part) => part[0]).join("")}
       </div>
-      
-      <div className="testimonial-quote">
-        <svg className="quote-icon" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
-        </svg>
-        <p className="testimonial-content">"{testimonial.content}"</p>
+      <div className="team-member-info">
+        <h3 className="team-member-name">{member.name}</h3>
+        <p className="team-member-role">{member.role}</p>
+        <p className="team-member-experience">{member.experience} Experience</p>
       </div>
     </motion.div>
   );
 }
 
-function EmployeeTestimonialsSection() {
+function TeamSection() {
   return (
-    <section className="employee-testimonials-section">
+    <section className="team-section">
       <div className="container">
         <div className="section-header centered">
           <div className="section-label centered-label">
             <span className="label-line" />
-            OUR PEOPLE
+            OUR TEAM
             <span className="label-line" />
           </div>
           
           <h2 className="section-title">
-            Life at <span className="accent-text">Jenil Steel</span>
+            Meet the <span className="accent-text">Team</span>
           </h2>
           
           <p className="section-subtitle">
-            Hear firsthand insights on culture, leadership, and professional advancement from our team.
+            Experienced professionals working across our operations, accounts, and warehouse teams.
           </p>
         </div>
         
-        <div className="testimonials-grid">
-          {employeeTestimonials.map((testimonial, index) => (
-            <EmployeeTestimonialCard key={testimonial.id} testimonial={testimonial} index={index} />
+        <div className="team-members-grid">
+          {teamMembers.map((member, index) => (
+            <TeamMemberCard key={member.id} member={member} index={index} />
           ))}
         </div>
       </div>
@@ -232,7 +209,7 @@ export default function Careers() {
   return (
     <div className="careers-page">
       <CareersHero />
-      <EmployeeTestimonialsSection />
+      <TeamSection />
       <WhyJoinUs />
       <Footer />
     </div>

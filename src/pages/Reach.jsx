@@ -1,4 +1,3 @@
-import React from "react";
 import Footer from "../components/Footer";
 import "./Reach.css";
 import "./Services.css"
@@ -6,7 +5,6 @@ import truckVideo from "../assets/ourReach.mp4";
 import indiaMapImg from "../assets/webp_images/map.webp"; 
 import fastDelivery from '../assets/webp_images/truck.webp';
 import usp from '../assets/webp_images/usp.webp';
-import logistics from '../assets/webp_images/logistics.webp';
 import productDev from '../assets/webp_images/product_dev.webp';
 import productMix from '../assets/webp_images/product_mix.webp';
 import tailoredSol from '../assets/webp_images/tailored_solution.webp';
@@ -59,12 +57,12 @@ function OurReach() {
                 Our extensive distribution network enables us to efficiently supply quality steel products to customers across major industrial and infrastructure hubs throughout India. By maintaining deep inventory levels and streamlined dispatch systems, we bridge the gap between production and consumption centres.
               </p>
               <ul className="reach-usp-points">
-                <li>Pan-India Distribution Network</li>
-                <li>Ready Stock for Faster Dispatch</li>
-                <li>On-Time Delivery Commitment</li>
+                <li>Market Intelligence</li>
+                <li>Serving Industrial</li>
                 <li>Efficient Logistics & Supply Chain</li>
-                <li>Serving Industrial and infrastructure requirements</li>
-                <li>Reliable Support from Order to Delivery</li>
+                <li>Ready Stock</li>
+                <li>Pan India</li>
+                <li>On Time Delivery</li>
               </ul>
             </div>
             <div className="reach-usp-image-wrapper">
@@ -111,7 +109,7 @@ function OurReach() {
           {/* New content layer to fill out empty vertical spaces inside the card layout */}
           <div className="reach-hubs-distribution-block">
             <p className="reach-section-description">
-              From our headquarters in Mumbai, Jenil Steel operates across India's most active steel markets — reaching manufacturers, re-rollers, and businesses in Gujarat, Delhi, Rajasthan, Madhya Pradesh, Chhattisgarh, Jharkhand, and West Bengal. Our supply network is built for speed, reliability, and consistency — so the right steel reaches the right place, at the right time.
+              From our headquarters in Mumbai, Jenil Steel operates across India's most active steel markets, reaching manufacturers, re-rollers and businesses in Maharashtra, Gujarat, Delhi, Rajasthan, Madhya Pradesh, Chhattisgarh, Jharkhand and West Bengal.
             </p>
             <ul className="states-list">
               <li className="state-item"><span>•</span> Maharashtra (Mumbai - HQ)</li>
@@ -119,8 +117,8 @@ function OurReach() {
               <li className="state-item"><span>•</span> Delhi</li>
               <li className="state-item"><span>•</span> Rajasthan</li>
               <li className="state-item"><span>•</span> Madhya Pradesh</li>
-              <li className="state-item"><span>•</span> Jharkhand</li>
               <li className="state-item"><span>•</span> Chhattisgarh</li>
+              <li className="state-item"><span>•</span> Jharkhand</li>
               <li className="state-item"><span>•</span> West Bengal</li>
             </ul>
           </div>
@@ -139,31 +137,15 @@ function OurReach() {
               <div className="reach-capability-image-wrapper">
                 <img 
                   src={fastDelivery}
-                  alt="Timely Delivery" 
+                  alt="Just In Time Delivery" 
                   className="reach-capability-image"
                   loading="lazy"
                   decoding="async"
                 />
               </div>
               <div className="reach-capability-content">
-                <h4 className="reach-capability-title">Timely Delivery</h4>
+                <h4 className="reach-capability-title">Just In Time Delivery</h4>
                 <p className="reach-capability-description">Precision-driven, always on schedule</p>
-              </div>
-            </div>
-
-            <div className="reach-capability-card">
-              <div className="reach-capability-image-wrapper">
-                <img 
-                  src={logistics}
-                  alt="Just in Time Delivery" 
-                  className="reach-capability-image"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div className="reach-capability-content">
-                <h4 className="reach-capability-title">Just in Time Delivery</h4>
-                <p className="reach-capability-description">Arranging logistics</p>
               </div>
             </div>
 
@@ -235,31 +217,15 @@ function OurReach() {
               <div className="reach-capability-image-wrapper">
                 <img 
                   src={fastDelivery}
-                  alt="Timely Delivery" 
+                  alt="Just In Time Delivery" 
                   className="reach-capability-image"
                   loading="lazy"
                   decoding="async"
                 />
               </div>
               <div className="reach-capability-content">
-                <h4 className="reach-capability-title">Timely Delivery</h4>
+                <h4 className="reach-capability-title">Just In Time Delivery</h4>
                 <p className="reach-capability-description">Precision-driven, always on schedule</p>
-              </div>
-            </div>
-
-            <div className="reach-capability-card">
-              <div className="reach-capability-image-wrapper">
-                <img 
-                  src={logistics}
-                  alt="Just in Time Delivery" 
-                  className="reach-capability-image"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div className="reach-capability-content">
-                <h4 className="reach-capability-title">Just in Time Delivery</h4>
-                <p className="reach-capability-description">Arranging logistics</p>
               </div>
             </div>
 

@@ -18,7 +18,6 @@ import bhushanLogo from '../assets/webp_images/bhushanLogo.webp';
 import jindalLogo from '../assets/webp_images/jindalLogo.webp';
 import vedantaLogo from '../assets/webp_images/vedantaLogo.webp';
 import fastDelivery from '../assets/webp_images/truck.webp';
-import logistics from '../assets/webp_images/logistics.webp';
 import productDev from '../assets/webp_images/product_dev.webp';
 import productMix from '../assets/webp_images/product_mix.webp';
 import tailoredSol from '../assets/webp_images/tailored_solution.webp';
@@ -46,7 +45,7 @@ const VALUES = [
   {
     icon: '◈',
     title: 'Trust',
-    desc: 'For over two decades, we have built lasting relationships founded on trust and reliability.',
+    desc: 'For over 7 decades, we have built lasting relationships founded on trust and reliability.',
   },
 ];
 
@@ -58,6 +57,7 @@ const MILESTONES = [
   { year: '1991', title: 'Pan-India RINL Distributorship', desc: 'Achieved pan-India distributorship of RINL.' },
   { year: '1996', title: 'Best Sales Performance', desc: 'Emerged as best performer for sales of wire rods by RINL.' },
   { year: '2002', title: 'Jenil Steel Pvt. Ltd.', desc: 'Establishment of Jenil Steel Private Limited.' },
+  { year: '2006', title: 'Tata Steel Partnership', desc: 'Started our business relationship with Tata Steel.' },
   { year: '2008', title: 'Ventured into Imports', desc: 'Ventured into imports of steel products, predominantly wire rod coils, to meet booming market needs.' },
   { year: '2010', title: 'Enhanced Product Portfolio', desc: 'Consistently enhanced product portfolio by adding high carbon & carbon steel wire rods.' },
   { year: '2012', title: 'JSPL Partnership', desc: 'Tie-up and business development partnership with Jindal Steel and Power Limited (Patratu).' },
@@ -65,15 +65,16 @@ const MILESTONES = [
   { year: '2014', title: 'Global Credit Lines', desc: 'Developed credit lines, onboarded various bankers and started imports from Ukraine, China, Russia etc.' },
   { year: '2015', title: 'High Carbon Basket', desc: 'Began partnership with Electrosteel & Usha Martin for high carbon product basket.' },
   { year: '2018', title: 'Alloy Steel & Auto Grades', desc: 'Ventured into Alloy Steel & Specialised Wire Rods with focus on Auto Grades, procured from JSW Salem.' },
-  { year: '2019', title: 'Tata Steel & Neco Jaiswal', desc: 'Business affiliation with Tata Steel Long Products for alloy steel grades & Neco Jaiswal for high carbon wire rods.' },
-  { year: '2022', title: 'MOU Success', desc: 'Successful completion of MOUs with Tata, JSW, SAIL, RINL and Electrosteel.' }
+  { year: '2019', title: 'Tata Steel & Neco Jaiswal', desc: 'Business affiliation with Tata Steel Long Products Limited for alloy steel grades & Neco Jaiswal for high carbon wire rods.' },
+  { year: '2022', title: 'Turnkey Solutions', desc: 'Expanded into turnkey solutions for industrial and agricultural projects.' },
+  { year: '2025', title: 'Supplier MOUs', desc: 'Successfully completed MOUs with all suppliers.' }
 ];
 
 const TEAM_MEMBERS = [
   { id: 0, name: 'Chandresh T Mehta', role: 'Director', details: 'With an expertise of over five decades, Chandresh Mehta has played a pivotal role in driving significant growth, expanding the business by a remarkable fourfold. His exceptional leadership ensures effective utilization of resources, fostering continuous growth and success.', image: 'https://z-cdn-media.chatglm.cn/files/3cbf4b2b-546b-4f91-b7b1-22c398497641.jpg?auth_key=1880034665-bd94b6957e4040d98f5c1c1a516cde6c-0-37231e8e7dccd69cb7a3e40934baaf00' },
   { id: 1, name: 'Bhavnesh J Doshi', role: 'Director', details: 'Leveraging his extensive four-decade experience, Bhavnesh Doshi plays a pivotal role in strategically orchestrating financial activities. He constructively challenges our commercial team, ensuring insightful decision-making.', image: 'https://z-cdn-media.chatglm.cn/files/e50c6d72-4850-4580-b5e4-1ad39c82e34e.jpg?auth_key=1880034665-ec18cd8f390c4ef2aa9044ce59de0157-0-599eed35849935ffa174203a822e3989' },
-  { id: 2, name: 'Jenil C Mehta', role: 'Business Head', details: 'A forward-thinking entrepreneur with two decades of experience, Jenil transforms the company\'s vision into reality. He holds an Executive FMBA from SP Jain Mumbai.', image: 'https://z-cdn-media.chatglm.cn/files/07cb192e-58a9-47fa-92e5-0e15f6871092.jpg?auth_key=1880034665-992da53f92cd45c1ae7caac4c806c99e-0-3f0f564dd67c17700bbed1b512c0fcc1' },
-  { id: 3, name: 'Drashti B Doshi', role: 'Business Strategy Manager', details: 'With a Masters from UK and 6 years in Wealth Management, Drashti excels at creating strategies aligned with company goals and identifying growth opportunities.', image: 'https://z-cdn-media.chatglm.cn/files/09c1192f-8b28-4c6d-b311-c47fe5d6980b.jpg?auth_key=1880034665-22a4ef8c883f4452a32b351e7476c56e-0-af8805c007a5f77d807c60acb4121e04' },
+  { id: 2, name: 'Jenil C Mehta', role: 'Business Head', details: 'Jenil brings 23 years of experience to Jenil Steel. He looks after the company\'s digital footprint, sales and day-to-day operations, making sure every customer inquiry, order and delivery is handled with speed and care. He holds an Executive FMBA from SP Jain, Mumbai, and combines that formal training with more than two decades of hands-on experience in the business.', image: 'https://z-cdn-media.chatglm.cn/files/07cb192e-58a9-47fa-92e5-0e15f6871092.jpg?auth_key=1880034665-992da53f92cd45c1ae7caac4c806c99e-0-3f0f564dd67c17700bbed1b512c0fcc1' },
+  { id: 3, name: 'Drashti B Doshi', role: 'Business Strategy Manager', details: 'Drashti brings 6 years of experience to Jenil Steel. She looks after the company\'s digital footprint, sales and day-to-day operations, keeping customer communication clear and every order moving smoothly from inquiry to delivery. Her hands-on work across sales and operations makes her an important part of the team customers deal with every day.', image: 'https://z-cdn-media.chatglm.cn/files/09c1192f-8b28-4c6d-b311-c47fe5d6980b.jpg?auth_key=1880034665-22a4ef8c883f4452a32b351e7476c56e-0-af8805c007a5f77d807c60acb4121e04' },
 ];
 
 /* ─── ANIMATED GRID BACKGROUND ─── */
@@ -181,7 +182,7 @@ function AboutContent() {
           </p>
 
           <p className="about-body-about">
-            We specialize in TMT bars, structural steel, MS angles, channels, beams, and a comprehensive range of steel products. With a state-of-the-art warehousing facility spanning over 50,000 sq. ft. and a dedicated logistics network, we ensure timely delivery across the region.
+            Wire Rod Coils are our specialty. We specialize in sourcing and supplying wire rod coils across all grades and sizes. We specialize in TMT bars, structural steel, MS angles, channels, beams, and a comprehensive range of steel products. With a state-of-the-art facility and a dedicated logistics network, we ensure timely delivery across the region.
           </p>
 
           <div className="about-divider-about" />
@@ -508,20 +509,11 @@ export default function About() {
           <div className="about-usp-marquee-track">
             <div className="about-usp-card">
               <div className="about-usp-image-wrapper">
-                <img src={fastDelivery} alt="Timely Delivery" className="about-usp-image" loading="lazy" decoding="async" />
+                <img src={fastDelivery} alt="Just In Time Delivery" className="about-usp-image" loading="lazy" decoding="async" />
               </div>
               <div className="about-usp-content">
-                <h4 className="about-usp-card-title">Timely Delivery</h4>
+                <h4 className="about-usp-card-title">Just In Time Delivery</h4>
                 <p className="about-usp-card-desc">Precision-driven, always on schedule</p>
-              </div>
-            </div>
-            <div className="about-usp-card">
-              <div className="about-usp-image-wrapper">
-                <img src={logistics} alt="Just in Time Delivery" className="about-usp-image" loading="lazy" decoding="async" />
-              </div>
-              <div className="about-usp-content">
-                <h4 className="about-usp-card-title">Just in Time Delivery</h4>
-                <p className="about-usp-card-desc">Arranging logistics</p>
               </div>
             </div>
             <div className="about-usp-card">
@@ -562,20 +554,11 @@ export default function About() {
             </div>
             <div className="about-usp-card">
               <div className="about-usp-image-wrapper">
-                <img src={fastDelivery} alt="Timely Delivery" className="about-usp-image" loading="lazy" decoding="async" />
+                <img src={fastDelivery} alt="Just In Time Delivery" className="about-usp-image" loading="lazy" decoding="async" />
               </div>
               <div className="about-usp-content">
-                <h4 className="about-usp-card-title">Timely Delivery</h4>
+                <h4 className="about-usp-card-title">Just In Time Delivery</h4>
                 <p className="about-usp-card-desc">Precision-driven, always on schedule</p>
-              </div>
-            </div>
-            <div className="about-usp-card">
-              <div className="about-usp-image-wrapper">
-                <img src={logistics} alt="Just in Time Delivery" className="about-usp-image" loading="lazy" decoding="async" />
-              </div>
-              <div className="about-usp-content">
-                <h4 className="about-usp-card-title">Just in Time Delivery</h4>
-                <p className="about-usp-card-desc">Arranging logistics</p>
               </div>
             </div>
             <div className="about-usp-card">

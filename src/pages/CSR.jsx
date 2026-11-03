@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Footer from "../components/Footer";
 import Awards from "../components/Awards";
 
@@ -253,7 +253,7 @@ function CSR() {
               <div className="card-indicator-dot" />
               <div className="card-content-block">
                 <h3>Initiatives for Supporting Old Age Center</h3>
-                <p>Providing financial security, dedicated resource supply, and essential care validation protocols.</p>
+                <p>Providing home, healthcare and a secure space for the elderly.</p>
               </div>
               <div className="card-hover-border-accent" />
             </div>

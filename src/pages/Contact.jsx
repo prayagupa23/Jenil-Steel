@@ -1,25 +1,119 @@
-  import React, { useState } from "react";
+  import { useState } from "react";
   import Footer from "../components/Footer";
   import "./Contact.css";
 
+  const INITIAL_FORM_STATE = {
+    name: "",
+    phone: "",
+    email: "",
+    product: "",
+    quantity: "",
+    project_details: ""
+  };
+
   function Contact() {
-    const [formState, setFormState] = useState({
-      name: "",
-      phone: "",
-      email: "",
-      product: "",
-      quantity: "",
-      message: ""
-    });
+    const [formState, setFormState] = useState(INITIAL_FORM_STATE);
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [feedback, setFeedback] = useState(null);
 
     const handleChange = (e) => {
-      setFormState({ ...formState, [e.target.name]: e.target.value });
+      setFormState((currentFormState) => ({
+        ...currentFormState,
+        [e.target.name]: e.target.value
+      }));
+      setFeedback(null);
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
       e.preventDefault();
-      console.log("Form Submitted:", formState);
-      // Add your backend link or submission logic here
+      if (isSubmitting) return;
+
+      const submission = Object.fromEntries(
+        Object.entries(formState).map(([field, value]) => [field, value.trim()])
+      );
+
+      if (!submission.name || !submission.phone || !submission.product) {
+        setFeedback({
+          type: "error",
+          message: "Please complete your full name, phone number, and product."
+        });
+        return;
+      }
+
+      const phoneDigits = submission.phone.replace(/\D/g, "");
+      if (!/^\+?[\d\s().-]+$/.test(submission.phone) || phoneDigits.length < 7 || phoneDigits.length > 15) {
+        setFeedback({
+          type: "error",
+          message: "Please enter a valid phone number, including the country code if needed."
+        });
+        return;
+      }
+
+      if (submission.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(submission.email)) {
+        setFeedback({
+          type: "error",
+          message: "Please enter a valid email address or leave the email field blank."
+        });
+        return;
+      }
+
+      const endpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT?.trim();
+      if (!endpoint) {
+        setFeedback({
+          type: "error",
+          message: "The enquiry form is temporarily unavailable. Please email sales@jenilsteel.com."
+        });
+        return;
+      }
+
+      const payload = {
+        ...submission,
+        ...(submission.email ? { _replyto: submission.email } : {})
+      };
+
+      setIsSubmitting(true);
+      setFeedback({ type: "loading", message: "Sending your enquiry..." });
+
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            Accept: "application/json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (response.status === 429) {
+          setFeedback({
+            type: "error",
+            message: "Too many submissions were received. Please wait a moment and try again."
+          });
+        } else if (response.status === 400 || response.status === 422) {
+          setFeedback({
+            type: "error",
+            message: "We couldn't validate your enquiry. Please check the details and try again."
+          });
+        } else if (!response.ok) {
+          setFeedback({
+            type: "error",
+            message: "We couldn't send your enquiry right now. Please try again later."
+          });
+        } else {
+          setFormState(INITIAL_FORM_STATE);
+          setFeedback({
+            type: "success",
+            message: "Thank you for your enquiry. Our team will be in touch shortly."
+          });
+        }
+      } catch {
+        setFeedback({
+          type: "error",
+          message: "We couldn't connect to send your enquiry. Please check your connection and try again."
+        });
+      } finally {
+        setIsSubmitting(false);
+      }
     };
 
     return (
@@ -117,7 +211,7 @@
             {/* Right Panel: Premium Creative Form */}
             {/* Right Panel: Form Element Panel updated based on image_0429aa.png */}
             <div className="contact-form-panel">
-              <form onSubmit={handleSubmit} className="creative-form">
+              <form onSubmit={handleSubmit} className="creative-form" noValidate>
                 
                 <div className="form-row">
                   <div className="input-group">
@@ -125,6 +219,7 @@
                       type="text" 
                       name="name" 
                       required 
+                      aria-required="true"
                       value={formState.name} 
                       onChange={handleChange}
                       placeholder=" "
@@ -138,6 +233,7 @@
                       type="tel" 
                       name="phone" 
                       required 
+                      aria-required="true"
                       value={formState.phone || ""} 
                       onChange={handleChange}
                       placeholder=" "
@@ -151,6 +247,7 @@
                   <input 
                     type="email" 
                     name="email" 
+                    autoComplete="email"
                     value={formState.email} 
                     onChange={handleChange}
                     placeholder=" "
@@ -164,6 +261,7 @@
                     type="text" 
                     name="product" 
                     required 
+                    aria-required="true"
                     value={formState.product || ""} 
                     onChange={handleChange}
                     placeholder=" "
@@ -186,8 +284,8 @@
 
                 <div className="input-group textarea-group">
                   <textarea 
-                    name="message" 
-                    value={formState.message} 
+                    name="project_details" 
+                    value={formState.project_details} 
                     onChange={handleChange}
                     placeholder=" "
                     rows="5"
@@ -196,12 +294,25 @@
                   <span className="input-bar"></span>
                 </div>
 
-                <button type="submit" className="contact-submit-btn">
-                  <span>Submit Enquiry</span>
-                  <svg className="btn-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
+                {feedback && (
+                  <p
+                    className={`contact-form-feedback ${feedback.type}`}
+                    role={feedback.type === "error" ? "alert" : "status"}
+                    aria-live={feedback.type === "error" ? "assertive" : "polite"}
+                  >
+                    {feedback.message}
+                  </p>
+                )}
+
+                <button type="submit" className="contact-submit-btn" disabled={isSubmitting} aria-busy={isSubmitting}>
+                  {isSubmitting && <span className="contact-submit-spinner" aria-hidden="true" />}
+                  <span>{isSubmitting ? "Sending..." : "Submit Enquiry"}</span>
+                  {!isSubmitting && (
+                    <svg className="btn-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  )}
                 </button>
               </form>
             </div>

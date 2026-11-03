@@ -24,37 +24,37 @@ const services = [
   {
     id: 1,
     title: "Infrastructure & Construction",
-    description: "Delivering steel products for large-scale infrastructure projects including bridges, highways, commercial buildings, and urban development.",
+    description: "Building bridges, highways, commercial buildings and cities with certified TMT bars and structural steel, delivered to site when the project needs it.",
     image: infrastructure,
   },
   {
     id: 2,
     title: "Power & Electric",
-    description: "Supplying steel solutions for power generation, transmission, electrical infrastructure, and energy-related projects.",
+    description: "Strengthening power generation, transmission and electrical networks with reliable steel and wire products for long-life infrastructure.",
     image: powerelectric,
   },
   {
     id: 3,
     title: "Automobiles & Forging",
-    description: "Providing steel materials that support automotive manufacturing, components, engineering, and transportation industries.",
+    description: "Driving automotive manufacturing with quality-grade steel for components, springs, fasteners and engineering parts that meet strict standards.",
     image: automobiles,
   },
   {
     id: 4,
     title: "Agriculture",
-    description: "Supplying quality steel solutions for agricultural infrastructure, equipment, irrigation systems, and storage facilities.",
+    description: "Powering farms with certified wire rod and steel for fencing, irrigation systems, farm equipment and storage structures, supplied on time, season after season.",
     image: agriculture,
   },
   {
     id: 5,
     title: "Engineering",
-    description: "Providing reliable steel products for fabrication, industrial machinery, manufacturing, and engineering projects.",
+    description: "Fueling fabrication and manufacturing with the right grades for machinery, fasteners and precision components, with consistent quality in every delivery.",
     image: engineering,
   },
   {
     id: 6,
     title: "Defense",
-    description: "Supporting defense and security sectors with high-quality steel materials that meet demanding performance requirements.",
+    description: "Securing perimeters and critical projects with traceable, certified steel built to meet demanding performance standards.",
     image: defence,
   },
 ];
@@ -98,7 +98,7 @@ function AboutIndustry() {
         {/* Right Side: Text details */}
         <div className="about-industry-text-wrapper">
           <h2 className="about-industry-heading-services">
-            The best solution for all industries and factories
+            Every Grade. Every Size. Ready Stock.
           </h2>
           <p className="about-industry-subtext-services">
             Jenil Steel caters to a wide range of industries that drive India's growth and development. Our steel solutions serve Infrastructure, Construction, Automotive, Power & Energy, Engineering, Agriculture, Railways, and Defense sectors, providing the strength, durability, and performance required for critical applications. Backed by decades of industry expertise, we help businesses build, manufacture, and innovate with confidence.

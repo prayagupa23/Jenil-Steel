@@ -51,16 +51,16 @@ import vedantaLogo from '../assets/webp_images/vedantaLogo.webp';
 
 const stats = [
   { value: 75, suffix: '+', label: 'YEARS EXPERIENCE' },
-  { value: 5000, suffix: '+', label: 'TRUSTED CUSTOMERS' },
-  { value: 50, suffix: '+', label: 'INDUSTRIES' },
-  { value: 1, suffix: '', label: 'INDIA NATIONWIDE REACH' },
+  { value: 1000, suffix: '+', label: 'SATISFIED CUSTOMERS' },
+  { value: 50, suffix: '+', label: 'INDUSTRIES SERVED' },
+  { value: 1, suffix: '', label: 'PAN INDIA PRESENCE' },
 ];
 
 const logos = [jswLogo, rinlLogo, tataLogo, mukundLogo, nicoLogo, eslLogo, sailLogo, bhushanLogo, jindalLogo, vedantaLogo];
 
 const legacyStats = [
   { value: 75, suffix: '+', label: 'YEARS IN INDUSTRY' },
-  { value: 50, suffix: '+', label: 'PRINCIPAL SUPPLIERS' },
+  { value: 50, suffix: '+', label: 'SUPPLIERS' },
   { value: 300, suffix: '+', label: 'ACTIVE CUSTOMERS' },
   { value: 200, suffix: '+', label: 'SKU' },
 ];
@@ -187,7 +187,7 @@ function Home() {
         {stats.map((item) => (
           <article key={item.label} className="stat-card">
             <h3>
-              {item.label === 'INDIA NATIONWIDE REACH' ? (
+              {item.label === 'PAN INDIA PRESENCE' ? (
                 'India'
               ) : (
                 <Counter

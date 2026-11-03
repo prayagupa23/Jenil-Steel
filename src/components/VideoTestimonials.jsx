@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Star, Play } from 'lucide-react'; // Added Play icon back
+import { Star, Play } from 'lucide-react'; // Added Play icon back
 import './VideoTestimonials.css';
 import videoTestimonials from '../assets/videoTestimonial1.mp4';
 
@@ -35,16 +35,6 @@ const VideoTestimonials = () => {
       logo: bedmuthaLogo,
       trustBadge: "TRUSTED PARTNER SINCE 1988",
       bgWatermark: "INTEGRITY"
-    },
-    {
-      id: 2,
-      videoThumbnail: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&q=80&w=800",
-      quote: "An exceptional partner in our infrastructure journey. Their adherence to international quality protocols combined with direct mill-floor billing transacts into unmatched transparency on high-volume structural lots.",
-      name: "A. K. Srivastava",
-      designation: "Director of Procurement",
-      logo: bedmuthaLogo,
-      trustBadge: "15+ YEARS REGULAR ASSOCIATION",
-      bgWatermark: "PARTNERSHIP"
     }
   ];
 
@@ -59,14 +49,6 @@ const VideoTestimonials = () => {
       videoRef.current.currentTime = 0;
     }
   }, [currentIndex]);  
-
-  const handleNext = () => {
-    setCurrentIndex((prev) => (prev === dataset.length - 1 ? 0 : prev + 1));
-  };
-
-  const handlePrev = () => {
-    setCurrentIndex((prev) => (prev === 0 ? dataset.length - 1 : prev - 1));
-  };
 
   return (
     <section className="b2b-testimonial-section">
@@ -178,11 +160,6 @@ const VideoTestimonials = () => {
             </div>
 
             <div className="b2b-navigation-control-deck">
-              <div className="arrows-cluster">
-                <button onClick={handlePrev} className="nav-arrow-trigger"><ChevronLeft /></button>
-                <button onClick={handleNext} className="nav-arrow-trigger"><ChevronRight /></button>
-              </div>
-
               <div className="timeline-dots-rail">
                 {dataset.map((_, dotIdx) => (
                   <button

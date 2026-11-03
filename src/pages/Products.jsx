@@ -240,19 +240,6 @@ function AboutIndustry() {
             Jenil Steel offers a comprehensive range of high-quality steel products sourced from leading manufacturers across India. Our portfolio includes Wire Rods, TMT Bars, Billets, Beams, Channels, Angles, Flats, and other structural steel solutions designed to meet diverse industrial requirements. With a strong focus on quality, reliability, and timely delivery, we ensure that every product meets the highest industry standards and supports the success of our customers' projects.
           </p>
 
-          <div className="about-industry-features">
-            <div className="industry-feature-item">
-              <h3>
-                <span className="feature-arrow">›</span> Best Quality Services
-              </h3>
-            </div>
-            
-            <div className="industry-feature-item">
-              <h3>
-                <span className="feature-arrow">›</span> We Guarantee Success
-              </h3>
-            </div>
-          </div>
         </div>
         
       </div>
