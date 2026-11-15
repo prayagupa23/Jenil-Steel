@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import Footer from "../components/Footer";
+import groupPhotoImage from "../assets/employee_images/group_photo.JPG";
 import maheshLodayaImage from "../assets/employee_images/head_of_accounts_MaheshLodaya.jpeg";
 import deepakLodhaImage from "../assets/employee_images/head_of_logistics_DeepakLodha.jpeg";
 import simpyJiImage from "../assets/employee_images/simpyJI.jpeg";
@@ -65,8 +66,8 @@ function CareersHero() {
     <section className="careers-hero">
       <div className="hero-bg-careers">
         <img
-          src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1800&q=80](https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1800&q=80"
-          alt="Industrial Office Setup"
+          src={groupPhotoImage}
+          alt="Jenil Steel team"
           className="hero-bg-img-careers"
           fetchPriority="high"
           decoding="async"
