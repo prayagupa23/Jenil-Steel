@@ -1,25 +1,27 @@
 import { motion } from "framer-motion";
 import Footer from "../components/Footer";
+import maheshLodayaImage from "../assets/employee_images/head_of_accounts_MaheshLodaya.jpeg";
+import deepakLodhaImage from "../assets/employee_images/head_of_logistics_DeepakLodha.jpeg";
+import simpyJiImage from "../assets/employee_images/simpyJI.jpeg";
 import "./Careers.css";
 
 const teamMembers = [
   {
     id: 1,
-    name: "Deepak Lodha",
-    role: "Operations Manager",
-    experience: "50+ Years",
+    name: "Mahesh Lodaya",
+    role: "Head of Accounts",
+    image: maheshLodayaImage,
   },
   {
     id: 2,
-    name: "Sanchita Parab",
-    role: "Accounts Manager",
-    experience: "10+ Years",
+    name: "Deepak Lodha",
+    role: "Head of Logistics",
+    image: deepakLodhaImage,
   },
   {
     id: 3,
-    name: "Mahendra Patel",
-    role: "Warehouse Manager",
-    experience: "15+ Years",
+    name: "Simpy Ji",
+    image: simpyJiImage,
   }
 ];
 
@@ -94,22 +96,21 @@ function CareersHero() {
 
 function TeamMemberCard({ member, index }) {
   return (
-    <motion.div 
-      className="team-member-card interactive-hover"
+    <motion.article
+      className="team-member-card"
       initial={{ opacity: 0, y: 25 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.4, delay: index * 0.08 }}
     >
-      <div className="team-member-initials" aria-hidden="true">
-        {member.name.split(" ").map((part) => part[0]).join("")}
+      <div className="team-member-image-wrap">
+        <img className="team-member-image" src={member.image} alt={member.name} loading="lazy" />
       </div>
       <div className="team-member-info">
         <h3 className="team-member-name">{member.name}</h3>
-        <p className="team-member-role">{member.role}</p>
-        <p className="team-member-experience">{member.experience} Experience</p>
+        {member.role && <p className="team-member-role">{member.role}</p>}
       </div>
-    </motion.div>
+    </motion.article>
   );
 }
 
@@ -129,7 +130,7 @@ function TeamSection() {
           </h2>
           
           <p className="section-subtitle">
-            Experienced professionals working across our operations, accounts, and warehouse teams.
+            Meet the people behind our accounts, logistics, and day-to-day operations.
           </p>
         </div>
         
